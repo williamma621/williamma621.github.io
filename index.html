@@ -6,7 +6,6 @@
   <title>William Ma — Software Engineer</title>
   <meta name="description" content="William Ma, software engineer and computer science student at UC Irvine. Explore interactive case studies in audio, biometrics, and machine learning.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
   <script defer src="artwork.js"></script>
@@ -34,9 +33,9 @@
     <div class="home">
       <section class="hero" aria-labelledby="name">
         <div>
-          <div class="role label">Software Engineer</div>
+          <div class="greeting">Hi, I’m</div>
           <h1 id="name">William Ma<span>.</span></h1>
-          <p>I build full-stack tools for researchers, from real-time signal capture to machine learning pipelines.</p>
+          <p>I’m a <strong>software engineer</strong> building tools that help researchers study speech, breathing, and heartbeats.</p>
           <div class="location">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14.5 4 9.5a8 8 0 0 1 16 0C20 14.5 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.7"/></svg>
             Irvine, CA
@@ -54,10 +53,10 @@
             <canvas id="sculpture" width="1200" height="800" role="img" aria-label="Orange wireframe knot. Drag or use the arrow keys to rotate." tabindex="0"></canvas>
           </div>
           <figcaption>
-            <span class="label" aria-live="polite">Fig. 01 &nbsp;/&nbsp; Trefoil knot</span>
-            <button aria-label="Shuffle artwork" title="Shuffle artwork">
+            <div><span aria-live="polite">Trefoil knot</span><small> &nbsp;·&nbsp; Drag to rotate</small></div>
+            <button aria-label="New shape" title="Show next shape">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.4-1.3 4.7-3m4.6-6c1.4-1.8 2.7-3 4.7-3h2m-4-4 4 4-4 4"/></svg>
-              Shuffle
+              New shape
             </button>
           </figcaption>
         </figure>
@@ -82,7 +81,7 @@
               <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
               <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
             </div>
-            <p>I built a guided recorder that pairs breathing and humming samples with timed labels for training a neural network.</p>
+            <p>My recorder pairs audio with timed prompts so researchers can match each clip to a breathing or humming exercise.</p>
             <div class="tools">React · Web Audio · Canvas · Supabase</div>
           </a>
           <a class="card hrv" href="#hrv" aria-labelledby="hrv-title">
@@ -92,7 +91,7 @@
               <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
               <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
             </div>
-            <p>I built a browser app that streams heartbeats from a chest strap, calculates variability, and preserves raw data for review.</p>
+            <p>Researchers can follow each heartbeat in a browser, mark events during a session, and revisit the raw data later.</p>
             <div class="tools">React · Web Bluetooth · Chart.js</div>
           </a>
           <a class="card nlp" href="#nlp" aria-labelledby="nlp-title">
@@ -102,7 +101,7 @@
               <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
               <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
             </div>
-            <p>I deployed a pipeline to transcribe and label 6,000+ service calls and checked predictions against 200+ human reviews.</p>
+            <p>I built a pipeline to transcribe and label 6,000+ service calls. I checked the model’s predictions against 200+ human reviews.</p>
             <div class="tools">Python · Google Cloud · Gemini</div>
           </a>
           <a class="card monitor" href="#monitor" aria-labelledby="monitor-title">
@@ -112,7 +111,7 @@
               <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
               <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
             </div>
-            <p>I automated comment reviews and alerts in a desktop app that saved staff about 90 minutes each day.</p>
+            <p>I built a desktop app that flags shifts in comment sentiment and saves staff about 90 minutes of review each day.</p>
             <div class="tools">Electron · React · Node.js · DeepSeek</div>
           </a>
         </div>
@@ -120,7 +119,7 @@
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About me</h2>
         <div>
-          <p>I’m studying computer science at UC Irvine and expect to graduate in June 2027. I like building tools that let people inspect the data behind a result, whether that’s a single heartbeat or a prediction from a language model.</p>
+          <p>I’m studying computer science at UC Irvine and expect to graduate in June 2027. I like working on both sides of a research tool, from the interface someone uses to record a sound to the code that turns it into data they can study.</p>
           <dl>
             <dt>Interfaces</dt><dd>React, Electron, Canvas, Chart.js</dd>
             <dt>Backend</dt><dd>Node.js, Python, Supabase, PostgreSQL</dd>
@@ -347,7 +346,7 @@
   </main>
   <footer class="wrap">
     <span>William Ma</span>
-    <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a id="back-to-top" href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 </body>
 </html>

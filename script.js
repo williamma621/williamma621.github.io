@@ -5,6 +5,7 @@ const about = document.querySelector('#about');
 function updateLocation() {
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   const active = document.querySelector('article:target') ? '#work' :
+    window.scrollY === 0 ? '#top' :
     atEnd || about.getBoundingClientRect().top <= 120 ? '#about' :
     work.getBoundingClientRect().top <= 120 ? '#work' : '#top';
   for (const link of links) {
@@ -14,6 +15,7 @@ function updateLocation() {
 }
 function updatePage() {
   const project = document.querySelector('article:target');
+  document.querySelector('#back-to-top').hash = project ? project.id : 'top';
   document.title = project ? project.querySelector('h1').textContent + ' — William Ma' : homeTitle;
   if (project) {
     window.scrollTo(0, 0);

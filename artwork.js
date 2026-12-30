@@ -6,7 +6,7 @@
   const ctx = canvas.getContext('2d');
   const shapes = [
     {
-      name: 'Trefoil knot', radius: .83, tilt: .55, turn: -.23, roll: .12,
+      name: 'Trefoil knot', radius: .74, tilt: -.30, turn: .01, roll: -.12,
       curve: t => [sin(t) + 2 * sin(2*t), cos(t) - 2 * cos(2*t), -sin(3*t)]
     },
     {
@@ -18,7 +18,7 @@
       curve: t => [(2.4+cos(5*t))*cos(2*t), (2.4+cos(5*t))*sin(2*t), sin(5*t)]
     }
   ];
-  const rings = 176, sides = 40;
+  const rings = 196, sides = 42;
   function tube({curve, radius}) {
     const points = [];
     for (let i = 0; i < rings; i++) {
@@ -68,8 +68,8 @@
     });
     faces.sort((a,b) => a[4] - b[4]);
     ctx.lineWidth = 1.95 / scale;
-    ctx.strokeStyle = '#fa4813';
-    ctx.fillStyle = '#fff7eb';
+    ctx.strokeStyle = '#e25321';
+    ctx.fillStyle = '#fff4e3';
     ctx.lineJoin = 'round';
     for (const [a,b,c,d] of faces) {
       ctx.beginPath();
@@ -86,7 +86,7 @@
     const shape = shapes[i];
     ({tilt,turn,roll} = shape);
     mesh = tube(shape);
-    document.querySelector('figcaption span').textContent = 'Fig. 0' + (i+1) + '  /  ' + shape.name;
+    document.querySelector('figcaption span').textContent = shape.name;
     canvas.setAttribute('aria-label', 'Orange wireframe ' + shape.name + '. Drag or use the arrow keys to rotate.');
     draw();
   }
@@ -128,7 +128,7 @@
       const t = i / 45;
       const d = lines(301, j => {
         const x = 2*j;
-        const y = 92 + 65*(t-.5) + 48*sin(.021*x-4*t) + 22*sin(.034*x+3*t);
+        const y = 88 + 52*(t-.5) + 38*sin(.021*x-4*t) + 18*sin(.034*x+3*t);
         return (j ? 'L' : 'M') + x + ' ' + y.toFixed(1);
       });
       return '<path d="'+ d +'"/>';
