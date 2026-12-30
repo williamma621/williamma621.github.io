@@ -1,238 +1,353 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>William Ma — Software Engineer</title>
-<meta name="description" content="Software engineering projects by William Ma at UC Irvine, from guided audio recording to browser-based biometric capture.">
-<link rel="stylesheet" href="style.css">
-<script defer src="script.js"></script>
-<script defer src="spectrogram.js"></script>
-<script defer src="architecture.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>William Ma — Software Engineer</title>
+  <meta name="description" content="William Ma, software engineer and computer science student at UC Irvine. Explore interactive case studies in audio, biometrics, and machine learning.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <script defer src="artwork.js"></script>
+  <script defer src="spectrogram.js"></script>
+  <script defer src="architecture.js"></script>
 </head>
-<body>
-<header id="top"><a class="logo" href="#top">WM<span>.</span></a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a class="contact" href="mailto:williamma621@gmail.com">Get in touch ↗</a></nav></header>
-<main>
-<section class="hero">
-<div><div class="label role">Software Engineer</div>
-<h1>William Ma<span>.</span></h1>
-<p>Delivering Software Solutions end-to-end</p>
-<div class="location"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 19Q2 11 2 8a7 7 0 1 1 14 0q0 3-7 11Z"/><circle cx="9" cy="8" r="2.4"/></svg>Irvine, CA <i></i>CS @ UC Irvine</div></div>
-<figure class="signal"><svg id="wave" viewBox="0 0 520 330" aria-hidden="true"></svg>
-<figcaption class="label">Signal study &nbsp; / &nbsp; <span id="iteration">01</span> <button aria-label="Generate another waveform" title="Generate another waveform">⟳</button></figcaption></figure>
-</section>
-<section id="work">
-<div class="heading">
-  <h2>Selected work<sup>04</sup></h2>
-  <div class="jump">
-    <select aria-label="Jump to a project">
-      <option value="">Project index</option>
-      <option value="verse">01 · The Verse</option>
-      <option value="hrv">02 · Mind-Body Signaling Lab</option>
-      <option value="nlp">03 · NLP Lab</option>
-      <option value="monitor">04 · 1806 Advertisement</option>
-    </select>
-  </div>
-</div>
-
-
-<article id="hrv">
-  <div class="overview">
-    <div class="intro">
-      <div class="label">02 &nbsp;/&nbsp; UCI Mind-Body Signaling Lab</div>
-      <h3>Heart rate variability</h3>
-      <p>I built a browser tool for researchers to record individual heartbeats, track changes in heart rate variability, and mark events during a session.</p>
-      <div class="tools">React · Web Bluetooth · Chart.js</div>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.34 23.3c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.98.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.74.81 1.19 1.85 1.19 3.12 0 4.46-2.71 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.14c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="William Ma home"><img src="mark.svg" alt="" width="57" height="25"></a>
+      <nav aria-label="Main">
+        <a href="#top" aria-current="location">Overview</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="button contact" href="mailto:williamma621@gmail.com">Get in touch <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
     </div>
-    <section class="example">
-      <div class="label">Interactive example</div>
-      <h4>What happens when a beat looks off?</h4>
-      <p>Change the maximum jump between beats and watch the variability score (RMSSD). Dashed lines mark excluded pairs. All seven sample intervals are in milliseconds.</p>
-      <div class="experiment">
-        <div class="controls">
-          <label for="limit">Jump limit <strong id="limit-value"></strong></label>
-          <output for="limit"></output>
-        </div>
-        <svg class="beats" viewBox="0 0 560 128" role="img" aria-label="Seven sample beat intervals in milliseconds"></svg>
-        <input type="range" id="limit" aria-label="Jump limit in milliseconds" min="10" max="320" value="160" step="5">
-        <div class="controls"><small>10 ms</small><small class="pairs"></small><small>320 ms</small></div>
-      </div>
-    </section>
-  </div>
-  <div class="structure">
-    <div class="decision">
-      <div class="label">Design decision</div>
-      <p>One unusual interval affects two neighboring pairs. At the default 160 ms limit, the jumps into and out of the 1,100 ms interval both drop out of the variability calculation.</p>
-      <p>I keep the raw intervals in the export. A researcher can revisit that choice later without repeating the session.</p>
-    </div>
-    <section class="architecture" aria-label="UCI Mind-Body Signaling Lab system architecture"></section>
-  </div>
-  <details>
-    <summary>Implementation notes <span>Jun 2025 — Dec 2026</span></summary>
-    <div class="notes">
-      <h4>Streaming individual beats</h4>
-      <p>I built a React tool that connects to a Polar H10 chest strap over Web Bluetooth. Researchers can follow heart rate and the time between successive heartbeats, known as the RR interval, directly in a browser without installing a desktop app.</p>
-      <h4>Calculating variability in real time</h4>
-      <p>I calculated RMSSD, a measure of how much adjacent RR intervals differ, over a moving window of recent beats. Researchers can adjust the window and set a threshold for unusually large jumps. The calculation skips differences above that threshold and waits for enough valid pairs before displaying a value.</p>
-      <h4>Preserving session context</h4>
-      <p>Researchers can mark named periods on the live chart. I included those markers in the CSV header alongside rows of beat times, heart rates, RR intervals, and RMSSD values. Importing the file restores the chart and its markers for later review.</p>
-      <p>For separate lab analyses, I also built Python pipelines using NumPy and SciPy for physiological signals and MediaPipe for video.</p>
-    </div>
-  </details>
-</article>
-
-
-<article id="verse">
-  <div class="overview">
-    <div class="intro">
-      <div class="label">01 &nbsp;/&nbsp; The Verse</div>
-      <h3>Audio for machine learning</h3>
-      <p>I built a browser recorder that turns breathing and humming into live spectrograms. To prepare the data for a convolutional neural network (CNN), I paired each recording with timed prompts so researchers can match labels to specific regions of the image.</p>
-      <div class="tools">React · Web Audio · Canvas · Supabase</div>
-    </div>
-    <section class="example">
-      <div class="label">Interactive spectrogram</div>
-      <h4>What does a hum look like?</h4>
-      <p>Compare the thin bands of a hum with the wider spread of a breath. Brighter pixels show stronger frequencies at each moment.</p>
-      <div class="experiment">
-        <div class="controls">
-          <div class="switch" role="group" aria-label="Synthetic sound">
-            <button aria-pressed="true">Humming</button><button aria-pressed="false">Breathing</button>
+  </header>
+  <main class="wrap">
+    <div class="home">
+      <section class="hero" aria-labelledby="name">
+        <div>
+          <div class="role label">Software Engineer</div>
+          <h1 id="name">William Ma<span>.</span></h1>
+          <p>I build full-stack tools for researchers, from real-time signal capture to machine learning pipelines.</p>
+          <div class="location">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14.5 4 9.5a8 8 0 0 1 16 0C20 14.5 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.7"/></svg>
+            Irvine, CA
+            <span></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3-1v6"/></svg>
+            CS at UC Irvine
           </div>
-          <button id="microphone" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 1 1-6 0ZM5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>
-            <span>Use mic</span>
-          </button>
-        </div>
-        <div class="spectral-plot">
-          <div class="frequencies" aria-hidden="true"><span>2 kHz</span><span>1 kHz</span><span>0 Hz</span></div>
-          <canvas width="320" height="128" aria-label="Spectrogram showing frequency over four seconds" role="img"></canvas>
-          <div class="seconds" aria-hidden="true"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div>
-        </div>
-        <div class="controls">
-          <label class="filter-toggle"><input type="checkbox" id="convolve"> Apply a 3 × 3 filter</label>
-          <small class="scale">Weak <i></i> Strong</small>
-        </div>
-        <p class="filter-note" aria-live="polite"></p>
-        <small id="source-note" role="status">Synthetic samples · Mic stays local, no recording or upload</small>
-      </div>
-    </section>
-  </div>
-  <div class="structure">
-    <div class="decision">
-      <div class="label">Design decision</div>
-      <h4>Why turn sound into an image?</h4>
-      <p>I used a fast Fourier transform (FFT) to measure the strength of each frequency in a short slice of audio. Each slice becomes one column. Placed side by side, the columns form a spectrogram.</p>
-      <p>This lets me apply the same 2D convolutions used in image recognition to sound. A CNN can learn to recognize patterns across time and frequency, like the parallel bands of a hum.</p>
-    </div>
-    <section class="architecture" aria-label="The Verse system architecture"></section>
-  </div>
-  <details>
-    <summary>Implementation notes <span>Jun — Aug 2026</span></summary>
-    <div class="notes">
-      <h4>Building the spectrogram one column at a time</h4>
-      <p>I split the microphone signal into two paths after applying gain. MediaRecorder captures the audio, while a Web Audio AnalyserNode runs a 1,024-point FFT. On each animation frame, I read 512 frequency bins, shift the canvas left by one pixel, and paint the newest column on the right.</p>
-      <h4>Connecting the recorder to an ML pipeline</h4>
-      <p>I kept the audio file and the timing of each prompt together. That lets me reconstruct spectrograms from the original signal with consistent time steps for training, independent of how quickly a contributor’s screen refreshed. The timestamps tell me which prompt was active in each segment.</p>
-      <p>The example above shows the lower 2 kHz. Its optional filter compares each row with the rows above and below. It illustrates one convolution operation. A trained CNN learns its own filters from labeled examples.</p>
-      <h4>Labeling audio while it’s recorded</h4>
-      <p>I built a React recorder that guides contributors through a sequence of sounds while showing a live spectrogram. In breathing mode, the prompts call for a four-second inhale, a 1.5-second pause, and a six-second exhale. Humming mode alternates low and high notes with a break for breath.</p>
-      <p>I used the recording clock to log when each prompt started and how long it lasted. That gives researchers a timeline of the instructions alongside the audio. They can listen back to check how closely the participant followed each cue.</p>
-      <h4>Keeping audio and labels together</h4>
-      <p>Contributors can replay a take before sharing it. On upload, the browser sends the file to Supabase Storage, then writes its URL, recording type, and timed labels to a PostgreSQL row. Researchers can download recordings in bulk from the same app.</p>
-    </div>
-  </details>
-</article>
-
-
-<article id="nlp">
-  <div class="overview">
-    <div class="intro">
-      <div class="label">03 &nbsp;/&nbsp; UCI NLP Lab</div>
-      <h3>Speech to structured data</h3>
-      <p>I designed and deployed a pipeline that turns more than 6,000 customer service recordings into transcripts and structured call labels.</p>
-      <div class="tools">Python · Google Cloud Speech-to-Text · Gemini</div>
-    </div>
-    <section class="example">
-      <div class="label">Interactive example</div>
-      <h4>Did the caller get what they wanted?</h4>
-      <p>Compare a prediction with a human review. These fictional calls show how a model can get one field right and miss the other.</p>
-      <div class="experiment">
-        <div class="controls">
-          <div class="switch" role="group" aria-label="Illustrative transcript">
-            <button aria-pressed="true">Call A</button><button aria-pressed="false">Call B</button>
+          <div class="actions">
+            <a class="button solid" href="#work">View work <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button" href="https://github.com/williamma621"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
           </div>
-          <small>Sample predictions</small>
         </div>
-        <div class="comparison" aria-live="polite"></div>
-      </div>
-    </section>
-  </div>
-  <div class="structure">
-    <div class="decision">
-      <div class="label">Design decision</div>
-      <p>I kept model confidence separate from validation. The confidence value comes from Gemini itself. My Python tool checks predictions against more than 200 human-reviewed samples.</p>
-      <p>In the first example, the caller clearly wants a new appointment. The phrase “we’ll call back” is the clue that the outcome is still pending.</p>
-    </div>
-    <section class="architecture" aria-label="UCI NLP Lab system architecture"></section>
-  </div>
-  <details>
-    <summary>Implementation notes <span>Sep 2026 — Present</span></summary>
-    <div class="notes">
-      <h4>From calls to structured data</h4>
-      <p>I designed and deployed a pipeline for over 6,000 customer service calls. I sent batches of recordings to Google Cloud Speech-to-Text and saved the transcripts as both JSON and plain text. That gave downstream models structured input and reviewers a readable transcript.</p>
-      <h4>Checking the labels</h4>
-      <p>I used Gemini to extract the caller’s intent, the outcome of the conversation, and a confidence value. To check those labels independently, I built a Python validation tool that compared predictions with human judgments on more than 200 samples.</p>
-    </div>
-  </details>
-</article>
-
-<article id="monitor">
-  <div class="overview">
-    <div class="intro">
-      <div class="label">04 &nbsp;/&nbsp; 1806 Advertisement</div>
-      <h3>Social Media monitoring</h3>
-      <p>I built a desktop app that checks comments on a schedule and alerts staff to changes in sentiment. It saved the team about 90 minutes of manual review each day.</p>
-      <div class="tools">Electron · React · Node.js · DeepSeek</div>
-    </div>
-    <section class="example">
-      <div class="label">Interactive example</div>
-      <h4>When does a change deserve an email?</h4>
-      <p>Try two independent changes in a sample discussion. The service counts negative and mixed labels together, and excludes the top comments from the second count.</p>
-      <div class="experiment">
-        <div class="alert-inputs">
-          <label><input type="checkbox" id="popular"> A negative comment enters the top group</label>
-          <label for="change">Increase in other negative comments <strong id="increase"></strong></label>
-          <input type="range" id="change" min="0" max="6" value="2">
+        <figure>
+          <div class="plot">
+            <canvas id="sculpture" width="1200" height="800" role="img" aria-label="Orange wireframe knot. Drag or use the arrow keys to rotate." tabindex="0"></canvas>
+          </div>
+          <figcaption>
+            <span class="label" aria-live="polite">Fig. 01 &nbsp;/&nbsp; Trefoil knot</span>
+            <button aria-label="Shuffle artwork" title="Shuffle artwork">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.4-1.3 4.7-3m4.6-6c1.4-1.8 2.7-3 4.7-3h2m-4-4 4 4-4 4"/></svg>
+              Shuffle
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <div class="heading">
+          <h2 id="work-title">Selected work<sup>04</sup></h2>
+          <div class="view-switch" role="group" aria-label="Project layout">
+            <button aria-label="Grid view" title="Grid view" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button aria-label="List view" title="List view" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>
+            </button>
+          </div>
         </div>
-        <output for="popular change"></output>
+        <div class="projects">
+          <a class="card verse" href="#verse" aria-labelledby="verse-title">
+            <div class="cover">
+              <div class="label">01 &nbsp; / &nbsp; The Verse</div>
+              <h3 id="verse-title">Audio for machine learning</h3>
+              <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+              <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
+            </div>
+            <p>I built a guided recorder that pairs breathing and humming samples with timed labels for training a neural network.</p>
+            <div class="tools">React · Web Audio · Canvas · Supabase</div>
+          </a>
+          <a class="card hrv" href="#hrv" aria-labelledby="hrv-title">
+            <div class="cover">
+              <div class="label">02 &nbsp; / &nbsp; UCI Mind-Body Signaling Lab</div>
+              <h3 id="hrv-title">Heart rate variability</h3>
+              <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+              <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
+            </div>
+            <p>I built a browser app that streams heartbeats from a chest strap, calculates variability, and preserves raw data for review.</p>
+            <div class="tools">React · Web Bluetooth · Chart.js</div>
+          </a>
+          <a class="card nlp" href="#nlp" aria-labelledby="nlp-title">
+            <div class="cover">
+              <div class="label">03 &nbsp; / &nbsp; UCI NLP Lab</div>
+              <h3 id="nlp-title">Speech to structured data</h3>
+              <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+              <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
+            </div>
+            <p>I deployed a pipeline to transcribe and label 6,000+ service calls and checked predictions against 200+ human reviews.</p>
+            <div class="tools">Python · Google Cloud · Gemini</div>
+          </a>
+          <a class="card monitor" href="#monitor" aria-labelledby="monitor-title">
+            <div class="cover">
+              <div class="label">04 &nbsp; / &nbsp; 1806 Advertisement</div>
+              <h3 id="monitor-title">Social sentiment monitor</h3>
+              <span class="open"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+              <svg class="illustration" viewBox="0 0 600 180" aria-hidden="true"></svg>
+            </div>
+            <p>I automated comment reviews and alerts in a desktop app that saved staff about 90 minutes each day.</p>
+            <div class="tools">Electron · React · Node.js · DeepSeek</div>
+          </a>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <div>
+          <p>I’m studying computer science at UC Irvine and expect to graduate in June 2027. I like building tools that let people inspect the data behind a result, whether that’s a single heartbeat or a prediction from a language model.</p>
+          <dl>
+            <dt>Interfaces</dt><dd>React, Electron, Canvas, Chart.js</dd>
+            <dt>Backend</dt><dd>Node.js, Python, Supabase, PostgreSQL</dd>
+            <dt>Data &amp; ML</dt><dd>NumPy, SciPy, MediaPipe, Google Cloud Speech-to-Text, Gemini</dd>
+          </dl>
+          <a class="email" href="mailto:williamma621@gmail.com">williamma621@gmail.com <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </section>
+    </div>
+    <article id="verse" class="verse" tabindex="-1">
+      <div class="case-nav">
+        <a href="#work"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg> All work</a>
+        <a href="#hrv">Next project <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-    </section>
-  </div>
-  <div class="structure">
-    <div class="decision">
-      <div class="label">Design decision</div>
-      <p>A comment can become more visible without changing its text. I reuse its sentiment label but check its ranking again on every run.</p>
-      <p>That lets the app flag a newly prominent complaint even when no one has posted anything new. In that case it can skip both model calls and reuse the previous summary.</p>
-    </div>
-    <section class="architecture" aria-label="1806 Advertisement system architecture"></section>
-  </div>
-  <details>
-    <summary>Implementation notes <span>Nov 2025 — Jan 2026</span></summary>
-    <div class="notes">
-      <h4>Following a post over time</h4>
-      <p>I built an Electron desktop app so staff could enter a Social Media post URL and schedule follow-up checks. The React dashboard shows individual comments, sentiment charts, and a summary of recurring themes. Automating the daily review saved staff about 90 minutes a day.</p>
-      <h4>Reusing previous analysis</h4>
-      <p>I separated the dashboard from the Node.js services that collect comments and save snapshots locally. Each scheduled check compares the latest comments with the saved results. The app sends only new comments to DeepSeek for sentiment analysis and keyword summaries, then merges the new labels with the existing ones.</p>
-      <h4>Deciding when to email staff</h4>
-      <p>A negative comment reaching the top of a discussion can warrant attention even when the total count stays flat. I tracked popular comments separately, triggering an alert when a new negative comment entered that group or when the negative count elsewhere rose by at least three.</p>
-      <h4>Delivering macOS builds</h4>
-      <p>I developed on Windows and set up GitHub Actions to build and package releases on macOS runners.</p>
-    </div>
-  </details>
-</article>
-</section>
-<section id="about"><h2>About me</h2><div><p>I’m studying computer science at UC Irvine and expect to graduate in June 2027. My work spans the browser interfaces people use to collect data and the backend systems that organize, label, and check it.</p><a href="mailto:williamma621@gmail.com">williamma621@gmail.com ↗</a></div></section>
-</main><footer>William Ma<a href="#top">Back to top ↑</a></footer>
-</body></html>
+      <div class="overview">
+        <div class="intro">
+          <div class="label">01 &nbsp;/&nbsp; The Verse</div>
+          <h1>Audio for machine learning</h1>
+          <div class="date">Jun — Aug 2026</div>
+          <p>I built a browser recorder that turns breathing and humming into live spectrograms. To prepare the data for a convolutional neural network (CNN), I paired each recording with timed prompts so researchers can match labels to specific regions of the image.</p>
+          <div class="tools">React · Web Audio · Canvas · Supabase</div>
+        </div>
+        <section class="example">
+          <div class="label">Interactive spectrogram</div>
+          <h4>What does a hum look like?</h4>
+          <p>Compare the thin bands of a hum with the wider spread of a breath. Brighter pixels show stronger frequencies at each moment.</p>
+          <div class="experiment">
+            <div class="controls">
+              <div class="switch" role="group" aria-label="Synthetic sound">
+                <button aria-pressed="true">Humming</button><button aria-pressed="false">Breathing</button>
+              </div>
+              <button id="microphone" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 1 1-6 0ZM5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>
+                <span>Use mic</span>
+              </button>
+            </div>
+            <div class="spectral-plot">
+              <div class="frequencies" aria-hidden="true"><span>2 kHz</span><span>1 kHz</span><span>0 Hz</span></div>
+              <canvas width="320" height="128" aria-label="Spectrogram showing frequency over four seconds" role="img"></canvas>
+              <div class="seconds" aria-hidden="true"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div>
+            </div>
+            <div class="controls">
+              <label class="filter-toggle"><input type="checkbox" id="convolve"> Apply a 3 × 3 filter</label>
+              <small class="scale">Weak <i></i> Strong</small>
+            </div>
+            <p class="filter-note" aria-live="polite"></p>
+            <small id="source-note" role="status">Synthetic samples · Mic stays local, no recording or upload</small>
+          </div>
+        </section>
+      </div>
+      <div class="structure">
+        <div class="decision">
+          <div class="label">Design decision</div>
+          <h4>Why turn sound into an image?</h4>
+          <p>I used a fast Fourier transform (FFT) to measure the strength of each frequency in a short slice of audio. Each slice becomes one column. Placed side by side, the columns form a spectrogram.</p>
+          <p>This lets me apply the same 2D convolutions used in image recognition to sound. A CNN can learn to recognize patterns across time and frequency, like the parallel bands of a hum.</p>
+        </div>
+        <section class="architecture" aria-label="The Verse system architecture"></section>
+      </div>
+      <details>
+        <summary>Implementation notes</summary>
+        <div class="notes">
+          <h4>Building the spectrogram one column at a time</h4>
+          <p>I split the microphone signal into two paths after applying gain. MediaRecorder captures the audio, while a Web Audio AnalyserNode runs a 1,024-point FFT. On each animation frame, I read 512 frequency bins, shift the canvas left by one pixel, and paint the newest column on the right.</p>
+          <h4>Connecting the recorder to an ML pipeline</h4>
+          <p>I kept the audio file and the timing of each prompt together. That lets me reconstruct spectrograms from the original signal with consistent time steps for training, independent of how quickly a contributor’s screen refreshed. The timestamps tell me which prompt was active in each segment.</p>
+          <p>The example above shows the lower 2 kHz. Its optional filter compares each row with the rows above and below. It illustrates one convolution operation. A trained CNN learns its own filters from labeled examples.</p>
+          <h4>Labeling audio while it’s recorded</h4>
+          <p>I built a React recorder that guides contributors through a sequence of sounds while showing a live spectrogram. In breathing mode, the prompts call for a four-second inhale, a 1.5-second pause, and a six-second exhale. Humming mode alternates low and high notes with a break for breath.</p>
+          <p>I used the recording clock to log when each prompt started and how long it lasted. That gives researchers a timeline of the instructions alongside the audio. They can listen back to check how closely the participant followed each cue.</p>
+          <h4>Keeping audio and labels together</h4>
+          <p>Contributors can replay a take before sharing it. On upload, the browser sends the file to Supabase Storage, then writes its URL, recording type, and timed labels to a PostgreSQL row. Researchers can download recordings in bulk from the same app.</p>
+        </div>
+      </details>
+      <a class="next" href="#hrv">Next project <strong>Heart rate variability</strong> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </article>
+    <article id="hrv" class="hrv" tabindex="-1">
+      <div class="case-nav">
+        <a href="#work"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg> All work</a>
+        <a href="#nlp">Next project <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="overview">
+        <div class="intro">
+          <div class="label">02 &nbsp;/&nbsp; UCI Mind-Body Signaling Lab</div>
+          <h1>Heart rate variability</h1>
+          <div class="date">Jun 2025 — Dec 2026</div>
+          <p>I built a browser tool for researchers to record individual heartbeats, track changes in heart rate variability, and mark events during a session.</p>
+          <div class="tools">React · Web Bluetooth · Chart.js</div>
+        </div>
+        <section class="example">
+          <div class="label">Interactive example</div>
+          <h4>What happens when a beat looks off?</h4>
+          <p>Change the maximum jump between beats and watch the variability score (RMSSD). Dashed lines mark excluded pairs. All seven sample intervals are in milliseconds.</p>
+          <div class="experiment">
+            <div class="controls">
+              <label for="limit">Jump limit <strong id="limit-value"></strong></label>
+              <output for="limit"></output>
+            </div>
+            <svg class="beats" viewBox="0 0 560 128" role="img" aria-label="Seven sample beat intervals in milliseconds"></svg>
+            <input type="range" id="limit" aria-label="Jump limit in milliseconds" min="10" max="320" value="160" step="5">
+            <div class="controls"><small>10 ms</small><small class="pairs"></small><small>320 ms</small></div>
+          </div>
+        </section>
+      </div>
+      <div class="structure">
+        <div class="decision">
+          <div class="label">Design decision</div>
+          <p>One unusual interval affects two neighboring pairs. At the default 160 ms limit, the jumps into and out of the 1,100 ms interval both drop out of the variability calculation.</p>
+          <p>I keep the raw intervals in the export. A researcher can revisit that choice later without repeating the session.</p>
+        </div>
+        <section class="architecture" aria-label="UCI Mind-Body Signaling Lab system architecture"></section>
+      </div>
+      <details>
+        <summary>Implementation notes</summary>
+        <div class="notes">
+          <h4>Streaming individual beats</h4>
+          <p>I built a React tool that connects to a Polar H10 chest strap over Web Bluetooth. Researchers can follow heart rate and the time between successive heartbeats, known as the RR interval, directly in a browser without installing a desktop app.</p>
+          <h4>Calculating variability in real time</h4>
+          <p>I calculated RMSSD, a measure of how much adjacent RR intervals differ, over a moving window of recent beats. Researchers can adjust the window and set a threshold for unusually large jumps. The calculation skips differences above that threshold and waits for enough valid pairs before displaying a value.</p>
+          <h4>Preserving session context</h4>
+          <p>Researchers can mark named periods on the live chart. I included those markers in the CSV header alongside rows of beat times, heart rates, RR intervals, and RMSSD values. Importing the file restores the chart and its markers for later review.</p>
+          <p>For separate lab analyses, I also built Python pipelines using NumPy and SciPy for physiological signals and MediaPipe for video.</p>
+        </div>
+      </details>
+      <a class="next" href="#nlp">Next project <strong>Speech to structured data</strong> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </article>
+    <article id="nlp" class="nlp" tabindex="-1">
+      <div class="case-nav">
+        <a href="#work"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg> All work</a>
+        <a href="#monitor">Next project <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="overview">
+        <div class="intro">
+          <div class="label">03 &nbsp;/&nbsp; UCI NLP Lab</div>
+          <h1>Speech to structured data</h1>
+          <div class="date">Sep 2026 — Present</div>
+          <p>I designed and deployed a pipeline that turns more than 6,000 customer service recordings into transcripts and structured call labels.</p>
+          <div class="tools">Python · Google Cloud Speech-to-Text · Gemini</div>
+        </div>
+        <section class="example">
+          <div class="label">Interactive example</div>
+          <h4>Did the caller get what they wanted?</h4>
+          <p>Compare a prediction with a human review. These fictional calls show how a model can get one field right and miss the other.</p>
+          <div class="experiment">
+            <div class="controls">
+              <div class="switch" role="group" aria-label="Illustrative transcript">
+                <button aria-pressed="true">Call A</button><button aria-pressed="false">Call B</button>
+              </div>
+              <small>Sample predictions</small>
+            </div>
+            <div class="comparison" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+      <div class="structure">
+        <div class="decision">
+          <div class="label">Design decision</div>
+          <p>I kept model confidence separate from validation. The confidence value comes from Gemini itself. My Python tool checks predictions against more than 200 human-reviewed samples.</p>
+          <p>In the first example, the caller clearly wants a new appointment. The phrase “we’ll call back” is the clue that the outcome is still pending.</p>
+        </div>
+        <section class="architecture" aria-label="UCI NLP Lab system architecture"></section>
+      </div>
+      <details>
+        <summary>Implementation notes</summary>
+        <div class="notes">
+          <h4>From calls to structured data</h4>
+          <p>I designed and deployed a pipeline for over 6,000 customer service calls. I sent batches of recordings to Google Cloud Speech-to-Text and saved the transcripts as both JSON and plain text. That gave downstream models structured input and reviewers a readable transcript.</p>
+          <h4>Checking the labels</h4>
+          <p>I used Gemini to extract the caller’s intent, the outcome of the conversation, and a confidence value. To check those labels independently, I built a Python validation tool that compared predictions with human judgments on more than 200 samples.</p>
+        </div>
+      </details>
+      <a class="next" href="#monitor">Next project <strong>Social sentiment monitor</strong> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </article>
+    <article id="monitor" class="monitor" tabindex="-1">
+      <div class="case-nav">
+        <a href="#work"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg> All work</a>
+        <a href="#verse">Next project <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="overview">
+        <div class="intro">
+          <div class="label">04 &nbsp;/&nbsp; 1806 Advertisement</div>
+          <h1>Social sentiment monitor</h1>
+          <div class="date">Nov 2025 — Jan 2026</div>
+          <p>I built a desktop app that checks comments on a schedule and alerts staff to changes in sentiment. It saved the team about 90 minutes of manual review each day.</p>
+          <div class="tools">Electron · React · Node.js · DeepSeek</div>
+        </div>
+        <section class="example">
+          <div class="label">Interactive example</div>
+          <h4>When does a change deserve an email?</h4>
+          <p>Try two independent changes in a sample discussion. The service counts negative and mixed labels together, and excludes the top comments from the second count.</p>
+          <div class="experiment">
+            <div class="alert-inputs">
+              <label><input type="checkbox" id="popular"> A negative comment enters the top group</label>
+              <label for="change">Increase in other negative comments <strong id="increase"></strong></label>
+              <input type="range" id="change" min="0" max="6" value="2">
+            </div>
+            <output for="popular change"></output>
+          </div>
+        </section>
+      </div>
+      <div class="structure">
+        <div class="decision">
+          <div class="label">Design decision</div>
+          <p>A comment can become more visible without changing its text. I reuse its sentiment label but check its ranking again on every run.</p>
+          <p>That lets the app flag a newly prominent complaint even when no one has posted anything new. In that case it can skip both model calls and reuse the previous summary.</p>
+        </div>
+        <section class="architecture" aria-label="1806 Advertisement system architecture"></section>
+      </div>
+      <details>
+        <summary>Implementation notes</summary>
+        <div class="notes">
+          <h4>Following a post over time</h4>
+          <p>I built an Electron desktop app so staff could enter a social media post URL and schedule follow-up checks. The React dashboard shows individual comments, sentiment charts, and a summary of recurring themes. Automating the daily review saved staff about 90 minutes a day.</p>
+          <h4>Reusing previous analysis</h4>
+          <p>I separated the dashboard from the Node.js services that collect comments and save snapshots locally. Each scheduled check compares the latest comments with the saved results. The app sends only new comments to DeepSeek for sentiment analysis and keyword summaries, then merges the new labels with the existing ones.</p>
+          <h4>Deciding when to email staff</h4>
+          <p>A negative comment reaching the top of a discussion can warrant attention even when the total count stays flat. I tracked popular comments separately, triggering an alert when a new negative comment entered that group or when the negative count elsewhere rose by at least three.</p>
+          <h4>Delivering macOS builds</h4>
+          <p>I developed on Windows and set up GitHub Actions to build and package releases on macOS runners.</p>
+        </div>
+      </details>
+      <a class="next" href="#verse">Next project <strong>Audio for machine learning</strong> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span>William Ma</span>
+    <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

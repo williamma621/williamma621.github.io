@@ -1,34 +1,37 @@
-const wave = document.querySelector('#wave');
-let phase = 0;
-function drawSignal() {
-  let lines = '';
-  for (let i = 0; i < 56; i++) {
-    const t = i / 55;
-    let path = '';
-    for (let x = 0; x <= 520; x += 2) {
-      const u = x / 520;
-      const envelope = Math.sin(Math.PI * u) ** 1.6;
-      const y = 165 + (t - .5) * 30 + envelope * (
-        127 * Math.sin(9 * u - 3.4 * t + phase) +
-        32 * Math.sin(17 * u + 4 * t + phase));
-      path += (x ? 'L' : 'M') + x + ' ' + y.toFixed(2);
-    }
-    lines += '<path d="' + path + '"/>';
+const homeTitle = document.title;
+const links = document.querySelectorAll('nav a');
+const work = document.querySelector('#work');
+const about = document.querySelector('#about');
+function updateLocation() {
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const active = document.querySelector('article:target') ? '#work' :
+    atEnd || about.getBoundingClientRect().top <= 120 ? '#about' :
+    work.getBoundingClientRect().top <= 120 ? '#work' : '#top';
+  for (const link of links) {
+    if (link.hash === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
-  wave.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="1.1">' + lines + '</g>';
 }
-drawSignal();
-document.querySelector('figure button').onclick = () => {
-  phase += 1.8;
-  document.querySelector("#iteration").textContent = String(Math.round(phase / 1.8) + 1).padStart(2, "0");
-  drawSignal();
-};
+function updatePage() {
+  const project = document.querySelector('article:target');
+  document.title = project ? project.querySelector('h1').textContent + ' — William Ma' : homeTitle;
+  if (project) {
+    window.scrollTo(0, 0);
+    project.focus({preventScroll: true});
+  }
+  updateLocation();
+}
+window.addEventListener('hashchange', updatePage);
+window.addEventListener('scroll', updateLocation, {passive:true});
+updatePage();
 
-const index = document.querySelector('.jump select');
-index.onchange = () => {
-  if (index.value) location.hash = index.value;
-  index.selectedIndex = 0;
-};
+const views = document.querySelectorAll('.view-switch button');
+views.forEach((button, i) => {
+  button.onclick = () => {
+    document.querySelector('.projects').classList.toggle('list', i === 1);
+    views.forEach(view => view.setAttribute('aria-pressed', view === button));
+  };
+});
 
 function switchExample(id, render) {
   const buttons = document.querySelectorAll(id + ' .switch button');
